@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TrendKart India — Trending Products &amp; COD</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+
+  <!-- Announcement Bar -->
+  <div class="bg-slate-900 text-white text-xs text-center py-2 px-4">
+    Free Shipping Across India on Orders Above ₹499 &bull; Cash on Delivery Available
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <a href="#" class="flex items-center gap-2 font-extrabold text-lg text-indigo-600 tracking-tight">
+        <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center text-sm">TK</span>
+        <span id="headerStoreName">TrendKart India</span>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <button onclick="contactSupport()" class="hidden sm:inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-sm font-medium px-3.5 py-2 rounded-lg transition">
+          WhatsApp Support
+        </button>
+        <button onclick="toggleCart(true)" class="relative inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium px-3.5 py-2 rounded-lg transition">
+          <span>Cart</span>
+          <span id="cartCount" class="bg-white text-indigo-700 text-xs font-bold px-1.5 py-0.5 rounded-full">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="max-w-6xl mx-auto px-4 pb-3">
+      <input
+        id="searchInput"
+        type="text"
+        placeholder="Search watches, earbuds, lamps, gadgets..."
+        class="w-full bg-slate-100 border border-slate-200 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition"
+        oninput="renderProducts()"
+      />
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-6xl mx-auto px-4 pt-6 pb-4">
+    <div class="rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white p-6 sm:p-10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 shadow-sm">
+      <div class="max-w-xl">
+        <span class="inline-block bg-white/20 text-xs font-semibold px-3 py-1 rounded-full mb-3">
+          India's Trending Picks
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+          Viral Products at Pocket-Friendly Prices
+        </h1>
+        <p class="text-indigo-100 text-sm sm:text-base mt-2">
+          Direct WhatsApp ordering, fast pan-India delivery, and easy Cash on Delivery.
+        </p>
+        <div class="mt-5 flex flex-wrap gap-3">
+          <a href="#catalog" class="bg-white text-indigo-700 font-semibold text-sm px-5 py-2.5 rounded-xl hover:bg-indigo-50 transition">
+            Shop Now
+          </a>
+          <button onclick="contactSupport()" class="bg-green-500 hover:bg-green-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition">
+            WhatsApp Support
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Filters -->
+  <section id="catalog" class="max-w-6xl mx-auto px-4 py-4">
+    <div class="flex items-center gap-2 overflow-x-auto pb-2" id="categoryTabs"></div>
+
+    <!-- Product Grid -->
+    <div id="productGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-5 mt-4"></div>
+    <p id="noResults" class="hidden text-center text-slate-500 py-12 text-sm">
+      No matching products found. Try a different search.
+    </p>
+  </section>
+
+  <!-- Floating WhatsApp Button -->
+  <button
+    onclick="contactSupport()"
+    aria-label="WhatsApp Support"
+    class="fixed bottom-5 right-5 z-40 bg-green-600 hover:bg-green-700 text-white font-semibold text-sm px-4 py-3 rounded-full shadow-lg flex items-center gap-2 transition"
+  >
+    <span>WhatsApp</span>
+  </button>
+
+  <!-- Quick View Modal -->
+  <div id="productModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="relative">
+        <img id="modalImg" src="" alt="" class="w-full h-60 object-cover bg-slate-100" />
+        <button onclick="closeModal()" class="absolute top-3 right-3 bg-white/90 hover:bg-white text-slate-800 w-8 h-8 rounded-full font-bold shadow">
+          &times;
+        </button>
+      </div>
+      <div class="p-5">
+        <span id="modalCategory" class="text-xs font-semibold text-indigo-600 uppercase tracking-wide"></span>
+        <h2 id="modalTitle" class="text-xl font-bold mt-1"></h2>
+        <div class="flex items-baseline gap-2 mt-2">
+          <span id="modalPrice" class="text-2xl font-extrabold text-slate-900"></span>
+          <span id="modalMrp" class="text-sm text-slate-400 line-through"></span>
+        </div>
+        <p id="modalDesc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
+        <div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button id="modalAddBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm py-2.5 rounded-xl transition">
+            Add to Cart
+          </button>
+          <button id="modalChatBtn" class="bg-green-600 hover:bg-green-700 text-white font-semibold text-sm py-2.5 rounded-xl transition">
+            Chat on Product
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <div id="cartDrawer" class="hidden fixed inset-0 z-50 bg-black/50 flex justify-end">
+    <div class="bg-white w-full max-w-sm h-full flex flex-col shadow-2xl">
+      <div class="p-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="font-bold text-lg">Your Cart</h3>
+        <button onclick="toggleCart(false)" class="text-slate-500 hover:text-slate-900 text-2xl leading-none">&times;</button>
+      </div>
+
+      <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+
+      <div class="p-4 border-t border-slate-200 bg-slate-50">
+        <div class="flex justify-between text-sm font-medium mb-3">
+          <span>Total Amount</span>
+          <span id="cartTotal" class="font-extrabold text-lg text-slate-900">₹0</span>
+        </div>
+        <button onclick="checkoutOnWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold text-sm py-3 rounded-xl transition">
+          Order on WhatsApp
+        </button>
+        <p class="text-[11px] text-slate-500 text-center mt-2">
+          Cash on Delivery &amp; UPI available on WhatsApp
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="mt-16 border-t border-slate-200 bg-white py-8 px-4">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+      <p>&copy; 2026 <span id="footerStoreName">TrendKart India</span>. All rights reserved.</p>
+      <button onclick="contactSupport()" class="text-green-600 font-semibold hover:underline">
+        Need help? Chat on WhatsApp
+      </button>
+    </div>
+  </footer>
+
+  <!-- Store Script -->
+  <script>
+    // =========================================
+    // 1. STORE CONFIG (Ikkada mee number pettandi)
+    // =========================================
+    const STORE_CONFIG = {
+      storeName: "TrendKart India",
+      whatsappNumber: "919390248914", // <-- 91 tarvata mee 10-digit WhatsApp number pettandi (+ or spaces lekunda)
+      currency: "₹"
+    };
+
+    // =========================================
+    // 2. PRODUCTS LIST (Kavalsinattu marchukondi)
+    // =========================================
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Ultra Smart Watch Pro",
+        category: "Gadgets",
+        price: 999,
+        mrp: 2499,
+        image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80",
+        description: "Bluetooth calling smartwatch with HD display, fitness tracking, and long battery backup."
+      },
+      {
+        id: 2,
+        name: "TWS Wireless Earbuds",
+        category: "Audio",
+        price: 699,
+        mrp: 1999,
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+        description: "Deep bass wireless earbuds with fast charging case and low-latency gaming mode."
+      },
+      {
+        id: 3,
+        name: "3D Moon Night Lamp",
+        category: "Home Decor",
+        price: 499,
+        mrp: 1199,
+        image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80",
+        description: "Touch-control warm and cool LED desk lamp, great for bedroom lighting and gifting."
+      },
+      {
+        id: 4,
+        name: "Classic Slim Wallet",
+        category: "Fashion",
+        price: 399,
+        mrp: 899,
+        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80",
+        description: "Compact everyday wallet with multiple card slots and durable stitching."
+      },
+      {
+        id: 5,
+        name: "Portable Mini Speaker",
+        category: "Audio",
+        price: 599,
+        mrp: 1499,
+        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80",
+        description: "Pocket-sized Bluetooth speaker with clear sound for travel and home use."
+      },
+      {
+        id: 6,
+        name: "UV Sunglasses",
+        category: "Fashion",
+        price: 349,
+        mrp: 999,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80",
+        description: "Lightweight trendy sunglasses with UV protection for daily rides and outings."
+      }
+    ];
+
+    let activeCategory = "All";
+    let cart = [];
+
+    // Initialize store name
+    document.getElementById("headerStoreName").textContent = STORE_CONFIG.storeName;
+    document.getElementById("footerStoreName").textContent = STORE_CONFIG.storeName;
+    document.title = `${STORE_CONFIG.storeName} — Trending Products & COD`;
+
+    // =========================================
+    // 3. WHATSAPP FUNCTIONS (Fixed & Working)
+    // =========================================
+    function openWhatsApp(message) {
+      const phone = STORE_CONFIG.whatsappNumber.replace(/\D/g, "");
+      const encodedMsg = encodeURIComponent(message);
+      const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodedMsg}`;
+
+      const link = document.createElement("a");
+      link.href = waUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function contactSupport() {
+      openWhatsApp(`Hi ${STORE_CONFIG.storeName}, naku oka product gurinchi help kavali!`);
+    }
+
+    function chatOnProduct(productName, productPrice) {
+      openWhatsApp(
+        `Hi ${STORE_CONFIG.storeName}, ee product gurinchi details kavali:\n\n` +
+        `Product: ${productName}\n` +
+        `Price: ${STORE_CONFIG.currency}${productPrice}\n\n` +
+        `Available unda?`
+      );
+    }
+
+    function checkoutOnWhatsApp() {
+      if (cart.length === 0) {
+        alert("Mee cart empty ga undi. Mundu products add cheyyandi!");
+        return;
+      }
+
+      let message = `Hi ${STORE_CONFIG.storeName}, nenu ee order place cheyyali anukuntunnanu:\n\n`;
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+        message += `${index + 1}. ${item.name} x${item.qty} = ${STORE_CONFIG.currency}${lineTotal}\n`;
+      });
+
+      message += `\nTotal Amount: ${STORE_CONFIG.currency}${total}\n\n`;
+      message += `Delivery details & COD availability cheppandi.`;
+
+      openWhatsApp(message);
+    }
+
+    // =========================================
+    // 4. UI RENDERING (Categories, Products, Modal, Cart)
+    // =========================================
+    function renderCategories() {
+      const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+      const container = document.getElementById("categoryTabs");
+      container.innerHTML = categories.map(cat => {
+        const isActive = cat === activeCategory;
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border transition ${
+              isActive
+                ? "bg-indigo-600 text-white border-indigo-600"
+                : "bg-white text-slate-700 border-slate-200 hover:border-indigo-400"
+            }"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = PRODUCTS.filter(p => {
+        const matchCat = activeCategory === "All" || p.category === activeCategory;
+        const matchSearch =
+          p.name.toLowerCase().includes(query) ||
+          p.category.toLowerCase().includes(query);
+        return matchCat && matchSearch;
+      });
+
+      const grid = document.getElementById("productGrid");
+      const noResults = document.getElementById("noResults");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        noResults.classList.remove("hidden");
+        return;
+      }
+
+      noResults.classList.add("hidden");
+      grid.innerHTML = filtered.map(p => {
+        const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        const safeName = p.name.replace(/'/g, "\\'");
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-md transition">
+            <div class="relative cursor-pointer" onclick="openModal(${p.id})">
+              <img src="${p.image}" alt="${p.name}" class="w-full h-40 sm:h-48 object-cover bg-slate-100" />
+              <span class="absolute top-2 left-2 bg-rose-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
+                ${discount}% OFF
+              </span>
+            </div>
+            <div class="p-3 sm:p-4 flex flex-col flex-1">
+              <span class="text-[11px] font-semibold text-indigo-600 uppercase">${p.category}</span>
+              <h3 class="font-semibold text-sm sm:text-base mt-0.5 line-clamp-1 cursor-pointer" onclick="openModal(${p.id})">
+                ${p.name}
+              </h3>
+              <div class="flex items-baseline gap-2 mt-1.5">
+                <span class="font-extrabold text-base sm:text-lg">${STORE_CONFIG.currency}${p.price}</span>
+                <span class="text-xs text-slate-400 line-through">${STORE_CONFIG.currency}${p.mrp}</span>
+              </div>
+              <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col gap-2">
+                <button
+                  onclick="addToCart(${p.id})"
+                  class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold py-2 rounded-lg transition"
+                >
+                  Add to Cart
+                </button>
+                <button
+                  onclick="chatOnProduct('${safeName}', ${p.price})"
+                  class="w-full bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 text-xs sm:text-sm font-semibold py-1.5 rounded-lg transition"
+                >
+                  Chat on Product
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openModal(id) {
+      const p = PRODUCTS.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("modalImg").src = p.image;
+      document.getElementById("modalCategory").textContent = p.category;
+      document.getElementById("modalTitle").textContent = p.name;
+      document.getElementById("modalPrice").textContent = `${STORE_CONFIG.currency}${p.price}`;
+      document.getElementById("modalMrp").textContent = `${STORE_CONFIG.currency}${p.mrp}`;
+      document.getElementById("modalDesc").textContent = p.description;
+
+      document.getElementById("modalAddBtn").onclick = () => {
+        addToCart(p.id);
+        closeModal();
+      };
+      document.getElementById("modalChatBtn").onclick = () => {
+        chatOnProduct(p.name, p.price);
+      };
+
+      document.getElementById("productModal").classList.remove("hidden");
+    }
+
+    function closeModal() {
+      document.getElementById("productModal").classList.add("hidden");
+    }
+
+    function addToCart(id) {
+      const product = PRODUCTS.find(p => p.id === id);
+      if (!product) return;
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      document.getElementById("cartCount").textContent = totalItems;
+      document.getElementById("cartTotal").textContent = `${STORE_CONFIG.currency}${totalPrice}`;
+
+      const cartContainer = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        cartContainer.innerHTML = `<p class="text-sm text-slate-500 text-center py-10">Your cart is empty.</p>`;
+        return;
+      }
+
+      cartContainer.innerHTML = cart.map(item => `
+        <div class="flex items-center gap-3 border border-slate-200 rounded-xl p-2.5">
+          <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-lg object-cover bg-slate-100" />
+          <div class="flex-1 min-w-0">
+            <p class="text-sm font-semibold truncate">${item.name}</p>
+            <p class="text-xs text-slate-500">${STORE_CONFIG.currency}${item.price} each</p>
+            <div class="flex items-center gap-2 mt-1.5">
+              <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded bg-slate-200 font-bold text-xs">-</button>
+              <span class="text-xs font-bold">${item.qty}</span>
+              <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded bg-slate-200 font-bold text-xs">+</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      if (open) {
+        drawer.classList.remove("hidden");
+      } else {
+        drawer.classList.add("hidden");
+      }
+    }
+
+    // Start app
+    renderCategories();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
