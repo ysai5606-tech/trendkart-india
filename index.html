@@ -179,62 +179,7 @@
     // =========================================
     // 2. PRODUCTS LIST (Kavalsinattu marchukondi)
     // =========================================
-    const PRODUCTS = [
-      {
-        id: 1,
-        name: "Ultra Smart Watch Pro",
-        category: "Gadgets",
-        price: 999,
-        mrp: 2499,
-        image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80",
-        description: "Bluetooth calling smartwatch with HD display, fitness tracking, and long battery backup."
-      },
-      {
-        id: 2,
-        name: "TWS Wireless Earbuds",
-        category: "Audio",
-        price: 699,
-        mrp: 1999,
-        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
-        description: "Deep bass wireless earbuds with fast charging case and low-latency gaming mode."
-      },
-      {
-        id: 3,
-        name: "3D Moon Night Lamp",
-        category: "Home Decor",
-        price: 499,
-        mrp: 1199,
-        image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80",
-        description: "Touch-control warm and cool LED desk lamp, great for bedroom lighting and gifting."
-      },
-      {
-        id: 4,
-        name: "Classic Slim Wallet",
-        category: "Fashion",
-        price: 399,
-        mrp: 899,
-        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80",
-        description: "Compact everyday wallet with multiple card slots and durable stitching."
-      },
-      {
-        id: 5,
-        name: "Portable Mini Speaker",
-        category: "Audio",
-        price: 599,
-        mrp: 1499,
-        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80",
-        description: "Pocket-sized Bluetooth speaker with clear sound for travel and home use."
-      },
-      {
-        id: 6,
-        name: "UV Sunglasses",
-        category: "Fashion",
-        price: 349,
-        mrp: 999,
-        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80",
-        description: "Lightweight trendy sunglasses with UV protection for daily rides and outings."
-      }
-    ];
+    
 
     let activeCategory = "All";
     let cart = [];
@@ -260,6 +205,292 @@
       link.click();
       document.body.removeChild(link);
     }
+    // =========================================
+    // 2. PRODUCTS LIST (30 Trending Products)
+    // =========================================
+    const PRODUCTS = [
+      // --- Gadgets ---
+      {
+        id: 1,
+        name: "Ultra Smart Watch Pro",
+        category: "Gadgets",
+        price: 849,
+        mrp: 1999,
+        image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=600&q=80",
+        description: "Bluetooth calling smartwatch with HD display, fitness tracking, and long battery backup."
+      },
+      {
+        id: 2,
+        name: "USB Mini Rechargeable Fan",
+        category: "Gadgets",
+        price: 299,
+        mrp: 699,
+        image: "https://picsum.photos/seed/minifan/600/600",
+        description: "Compact 3-speed pocket fan with rechargeable battery, perfect for travel and study desk."
+      },
+      {
+        id: 3,
+        name: "Foldable Mobile Phone Stand",
+        category: "Gadgets",
+        price: 199,
+        mrp: 499,
+        image: "https://picsum.photos/seed/phonestand/600/600",
+        description: "Adjustable metal desktop stand for watching videos, gaming, and online classes."
+      },
+      {
+        id: 4,
+        name: "Ring Light with Tripod (10 inch)",
+        category: "Gadgets",
+        price: 499,
+        mrp: 1299,
+        image: "https://picsum.photos/seed/ringlight/600/600",
+        description: "3-colour LED ring light with adjustable tripod for reels, YouTube videos, and selfies."
+      },
+      {
+        id: 5,
+        name: "Wireless Gaming Mouse RGB",
+        category: "Gadgets",
+        price: 399,
+        mrp: 899,
+        image: "https://picsum.photos/seed/gamingmouse/600/600",
+        description: "Rechargeable wireless mouse with silent clicks, adjustable DPI, and RGB lighting."
+      },
+      {
+        id: 6,
+        name: "3-in-1 Fast Charging Cable",
+        category: "Gadgets",
+        price: 249,
+        mrp: 599,
+        image: "https://picsum.photos/seed/chargingcable/600/600",
+        description: "Durable braided cable with Type-C, Micro-USB, and Lightning connectors."
+      },
+
+      // --- Audio ---
+      {
+        id: 7,
+        name: "TWS Wireless Earbuds",
+        category: "Audio",
+        price: 599,
+        mrp: 1699,
+        image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=600&q=80",
+        description: "Deep bass wireless earbuds with fast charging case and low-latency gaming mode."
+      },
+      {
+        id: 8,
+        name: "Portable Mini Speaker",
+        category: "Audio",
+        price: 499,
+        mrp: 1299,
+        image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80",
+        description: "Pocket-sized Bluetooth speaker with clear sound for travel and home use."
+      },
+      {
+        id: 9,
+        name: "Wireless Neckband Earphones",
+        category: "Audio",
+        price: 449,
+        mrp: 1199,
+        image: "https://picsum.photos/seed/neckband/600/600",
+        description: "Long battery Bluetooth neckband with magnetic earbuds and heavy bass output."
+      },
+      {
+        id: 10,
+        name: "Over-Ear Bluetooth Headphones",
+        category: "Audio",
+        price: 749,
+        mrp: 1899,
+        image: "https://picsum.photos/seed/headphones/600/600",
+        description: "Soft cushion foldable wireless headphones with AUX support and clear mic."
+      },
+      {
+        id: 11,
+        name: "Wireless Collar Mic (Type-C)",
+        category: "Audio",
+        price: 399,
+        mrp: 999,
+        image: "https://picsum.photos/seed/collarmic/600/600",
+        description: "Plug-and-play noise reduction clip mic for Instagram reels and vlogging."
+      },
+
+      // --- Home Decor ---
+      {
+        id: 12,
+        name: "3D Moon Night Lamp",
+        category: "Home Decor",
+        price: 449,
+        mrp: 1099,
+        image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=600&q=80",
+        description: "Touch-control warm and cool LED desk lamp, great for bedroom lighting and gifting."
+      },
+      {
+        id: 13,
+        name: "Galaxy Star Projector Light",
+        category: "Home Decor",
+        price: 549,
+        mrp: 1499,
+        image: "https://picsum.photos/seed/starlamp/600/600",
+        description: "Rotating night sky projector lamp with remote control for room ambience."
+      },
+      {
+        id: 14,
+        name: "LED Strip Lights (5 Meter RGB)",
+        category: "Home Decor",
+        price: 299,
+        mrp: 799,
+        image: "https://picsum.photos/seed/ledstrip/600/600",
+        description: "Self-adhesive colour changing LED strip with remote for gaming setups and bedrooms."
+      },
+      {
+        id: 15,
+        name: "Sunset Projection Lamp",
+        category: "Home Decor",
+        price: 349,
+        mrp: 899,
+        image: "https://picsum.photos/seed/sunsetlamp/600/600",
+        description: "USB sunset glow lamp, trending for photography backgrounds and cozy room lighting."
+      },
+      {
+        id: 16,
+        name: "Digital LED Alarm Clock",
+        category: "Home Decor",
+        price: 399,
+        mrp: 999,
+        image: "https://picsum.photos/seed/alarmclock/600/600",
+        description: "Mirror-finish bedside clock showing time, date, and room temperature."
+      },
+
+      // --- Fashion ---
+      {
+        id: 17,
+        name: "Classic Slim Wallet",
+        category: "Fashion",
+        price: 299,
+        mrp: 799,
+        image: "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=600&q=80",
+        description: "Compact everyday wallet with multiple card slots and durable stitching."
+      },
+      {
+        id: 18,
+        name: "UV Sunglasses",
+        category: "Fashion",
+        price: 249,
+        mrp: 799,
+        image: "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=600&q=80",
+        description: "Lightweight trendy sunglasses with UV protection for daily rides and outings."
+      },
+      {
+        id: 19,
+        name: "Men's Stainless Steel Chain",
+        category: "Fashion",
+        price: 199,
+        mrp: 599,
+        image: "https://picsum.photos/seed/steelchain/600/600",
+        description: "Minimalist anti-tarnish silver chain suitable for daily and casual wear."
+      },
+      {
+        id: 20,
+        name: "Black Analog Wrist Watch",
+        category: "Fashion",
+        price: 349,
+        mrp: 999,
+        image: "https://picsum.photos/seed/analogwatch/600/600",
+        description: "Sleek matte black dial watch with soft strap for college and office wear."
+      },
+      {
+        id: 21,
+        name: "Oversized Graphic T-Shirt",
+        category: "Fashion",
+        price: 399,
+        mrp: 899,
+        image: "https://picsum.photos/seed/tshirt/600/600",
+        description: "Comfortable cotton-blend drop shoulder tee in streetwear fit."
+      },
+      {
+        id: 22,
+        name: "Casual Crossbody Sling Bag",
+        category: "Fashion",
+        price: 349,
+        mrp: 899,
+        image: "https://picsum.photos/seed/slingbag/600/600",
+        description: "Water-resistant lightweight sling bag for phone, wallet, and daily essentials."
+      },
+
+      // --- Accessories ---
+      {
+        id: 23,
+        name: "Anti-Slip Gaming Finger Sleeves",
+        category: "Accessories",
+        price: 149,
+        mrp: 399,
+        image: "https://picsum.photos/seed/fingersleeves/600/600",
+        description: "Sweatproof breathable thumb sleeves for smooth touch response in mobile gaming."
+      },
+      {
+        id: 24,
+        name: "Waterproof Phone Pouch",
+        category: "Accessories",
+        price: 199,
+        mrp: 499,
+        image: "https://picsum.photos/seed/phonepouch/600/600",
+        description: "Touch-sensitive sealed mobile pouch for rainy rides and travel safety."
+      },
+      {
+        id: 25,
+        name: "Bike Mobile Holder (Metal)",
+        category: "Accessories",
+        price: 299,
+        mrp: 699,
+        image: "https://picsum.photos/seed/bikeholder/600/600",
+        description: "Strong handlebar phone mount with anti-shake grip for scooters and bikes."
+      },
+      {
+        id: 26,
+        name: "Car/Bike Microfiber Cloth Pack",
+        category: "Accessories",
+        price: 229,
+        mrp: 499,
+        image: "https://picsum.photos/seed/microfiber/600/600",
+        description: "Pack of 4 soft lint-free cleaning towels for bikes, cars, and screens."
+      },
+
+      // --- Fitness ---
+      {
+        id: 27,
+        name: "Adjustable Hand Gripper (60kg)",
+        category: "Fitness",
+        price: 249,
+        mrp: 599,
+        image: "https://picsum.photos/seed/handgripper/600/600",
+        description: "Heavy-duty resistance hand strengthener with counter for forearm workouts."
+      },
+      {
+        id: 28,
+        name: "Skipping Rope with Counter",
+        category: "Fitness",
+        price: 279,
+        mrp: 699,
+        image: "https://picsum.photos/seed/skippingrope/600/600",
+        description: "Tangle-free jump rope with foam handles for home cardio and stamina."
+      },
+      {
+        id: 29,
+        name: "Resistance Bands Set (5 Pcs)",
+        category: "Fitness",
+        price: 349,
+        mrp: 899,
+        image: "https://picsum.photos/seed/resistanceband/600/600",
+        description: "Colour-coded elastic loop bands for full-body home strength training."
+      },
+      {
+        id: 30,
+        name: "Protein Shaker Bottle (700ml)",
+        category: "Fitness",
+        price: 249,
+        mrp: 599,
+        image: "https://picsum.photos/seed/shakerbottle/600/600",
+        description: "Leakproof gym shaker bottle with mixing ball and carry loop."
+      }
+    ];
 
     function contactSupport() {
       openWhatsApp(`Hi ${STORE_CONFIG.storeName}, naku oka product gurinchi help kavali!`);
