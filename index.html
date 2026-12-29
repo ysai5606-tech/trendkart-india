@@ -177,39 +177,9 @@
     };
 
     // =========================================
-    // 2. PRODUCTS LIST (Kavalsinattu marchukondi)
-    // =========================================
-    
-
-    let activeCategory = "All";
-    let cart = [];
-
-    // Initialize store name
-    document.getElementById("headerStoreName").textContent = STORE_CONFIG.storeName;
-    document.getElementById("footerStoreName").textContent = STORE_CONFIG.storeName;
-    document.title = `${STORE_CONFIG.storeName} — Trending Products & COD`;
-
-    // =========================================
-    // 3. WHATSAPP FUNCTIONS (Fixed & Working)
-    // =========================================
-    function openWhatsApp(message) {
-      const phone = STORE_CONFIG.whatsappNumber.replace(/\D/g, "");
-      const encodedMsg = encodeURIComponent(message);
-      const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodedMsg}`;
-
-      const link = document.createElement("a");
-      link.href = waUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      document.body.appendChild(link);
-      link.click();
-      document.body.removeChild(link);
-    }
-    // =========================================
     // 2. PRODUCTS LIST (30 Trending Products)
     // =========================================
     const PRODUCTS = [
-      // --- Gadgets ---
       {
         id: 1,
         name: "Ultra Smart Watch Pro",
@@ -264,8 +234,6 @@
         image: "https://picsum.photos/seed/chargingcable/600/600",
         description: "Durable braided cable with Type-C, Micro-USB, and Lightning connectors."
       },
-
-      // --- Audio ---
       {
         id: 7,
         name: "TWS Wireless Earbuds",
@@ -311,8 +279,6 @@
         image: "https://picsum.photos/seed/collarmic/600/600",
         description: "Plug-and-play noise reduction clip mic for Instagram reels and vlogging."
       },
-
-      // --- Home Decor ---
       {
         id: 12,
         name: "3D Moon Night Lamp",
@@ -358,8 +324,6 @@
         image: "https://picsum.photos/seed/alarmclock/600/600",
         description: "Mirror-finish bedside clock showing time, date, and room temperature."
       },
-
-      // --- Fashion ---
       {
         id: 17,
         name: "Classic Slim Wallet",
@@ -414,8 +378,6 @@
         image: "https://picsum.photos/seed/slingbag/600/600",
         description: "Water-resistant lightweight sling bag for phone, wallet, and daily essentials."
       },
-
-      // --- Accessories ---
       {
         id: 23,
         name: "Anti-Slip Gaming Finger Sleeves",
@@ -452,8 +414,6 @@
         image: "https://picsum.photos/seed/microfiber/600/600",
         description: "Pack of 4 soft lint-free cleaning towels for bikes, cars, and screens."
       },
-
-      // --- Fitness ---
       {
         id: 27,
         name: "Adjustable Hand Gripper (60kg)",
@@ -492,7 +452,31 @@
       }
     ];
 
-    function contactSupport() 
+    let activeCategory = "All";
+    let cart = [];
+
+    document.getElementById("headerStoreName").textContent = STORE_CONFIG.storeName;
+    document.getElementById("footerStoreName").textContent = STORE_CONFIG.storeName;
+    document.title = `${STORE_CONFIG.storeName} — Trending Products & COD`;
+
+    // =========================================
+    // 3. WHATSAPP FUNCTIONS
+    // =========================================
+    function openWhatsApp(message) {
+      const phone = STORE_CONFIG.whatsappNumber.replace(/\D/g, "");
+      const encodedMsg = encodeURIComponent(message);
+      const waUrl = `https://api.whatsapp.com/send?phone=${phone}&text=${encodedMsg}`;
+
+      const link = document.createElement("a");
+      link.href = waUrl;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    function contactSupport() {
       openWhatsApp(`Hi ${STORE_CONFIG.storeName}, naku oka product gurinchi help kavali!`);
     }
 
@@ -527,184 +511,6 @@
     }
 
     // =========================================
-    // 4. UI RENDERING (Categories, Products, Modal, Cart)
+    // 4. UI RENDERING
     // =========================================
-    function renderCategories() {
-      const categories = ["All", ...new Set(PRODUCTS.map(p => p.category))];
-      const container = document.getElementById("categoryTabs");
-      container.innerHTML = categories.map(cat => {
-        const isActive = cat === activeCategory;
-        return `
-          <button
-            onclick="selectCategory('${cat}')"
-            class="shrink-0 px-4 py-1.5 rounded-full text-sm font-medium border transition ${
-              isActive
-                ? "bg-indigo-600 text-white border-indigo-600"
-                : "bg-white text-slate-700 border-slate-200 hover:border-indigo-400"
-            }"
-          >
-            ${cat}
-          </button>
-        `;
-      }).join("");
-    }
-
-    function selectCategory(cat) {
-      activeCategory = cat;
-      renderCategories();
-      renderProducts();
-    }
-
-    function renderProducts() {
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === "All" || p.category === activeCategory;
-        const matchSearch =
-          p.name.toLowerCase().includes(query) ||
-          p.category.toLowerCase().includes(query);
-        return matchCat && matchSearch;
-      });
-
-      const grid = document.getElementById("productGrid");
-      const noResults = document.getElementById("noResults");
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "";
-        noResults.classList.remove("hidden");
-        return;
-      }
-
-      noResults.classList.add("hidden");
-      grid.innerHTML = filtered.map(p => {
-        const discount = Math.round(((p.mrp - p.price) / p.mrp) * 100);
-        const safeName = p.name.replace(/'/g, "\\'");
-        return `
-          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden flex flex-col hover:shadow-md transition">
-            <div class="relative cursor-pointer" onclick="openModal(${p.id})">
-              <img src="${p.image}" alt="${p.name}" class="w-full h-40 sm:h-48 object-cover bg-slate-100" />
-              <span class="absolute top-2 left-2 bg-rose-500 text-white text-[11px] font-bold px-2 py-0.5 rounded-full">
-                ${discount}% OFF
-              </span>
-            </div>
-            <div class="p-3 sm:p-4 flex flex-col flex-1">
-              <span class="text-[11px] font-semibold text-indigo-600 uppercase">${p.category}</span>
-              <h3 class="font-semibold text-sm sm:text-base mt-0.5 line-clamp-1 cursor-pointer" onclick="openModal(${p.id})">
-                ${p.name}
-              </h3>
-              <div class="flex items-baseline gap-2 mt-1.5">
-                <span class="font-extrabold text-base sm:text-lg">${STORE_CONFIG.currency}${p.price}</span>
-                <span class="text-xs text-slate-400 line-through">${STORE_CONFIG.currency}${p.mrp}</span>
-              </div>
-              <div class="mt-3 pt-3 border-t border-slate-100 flex flex-col gap-2">
-                <button
-                  onclick="addToCart(${p.id})"
-                  class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold py-2 rounded-lg transition"
-                >
-                  Add to Cart
-                </button>
-                <button
-                  onclick="chatOnProduct('${safeName}', ${p.price})"
-                  class="w-full bg-green-50 hover:bg-green-100 text-green-700 border border-green-200 text-xs sm:text-sm font-semibold py-1.5 rounded-lg transition"
-                >
-                  Chat on Product
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openModal(id) {
-      const p = PRODUCTS.find(item => item.id === id);
-      if (!p) return;
-      document.getElementById("modalImg").src = p.image;
-      document.getElementById("modalCategory").textContent = p.category;
-      document.getElementById("modalTitle").textContent = p.name;
-      document.getElementById("modalPrice").textContent = `${STORE_CONFIG.currency}${p.price}`;
-      document.getElementById("modalMrp").textContent = `${STORE_CONFIG.currency}${p.mrp}`;
-      document.getElementById("modalDesc").textContent = p.description;
-
-      document.getElementById("modalAddBtn").onclick = () => {
-        addToCart(p.id);
-        closeModal();
-      };
-      document.getElementById("modalChatBtn").onclick = () => {
-        chatOnProduct(p.name, p.price);
-      };
-
-      document.getElementById("productModal").classList.remove("hidden");
-    }
-
-    function closeModal() {
-      document.getElementById("productModal").classList.add("hidden");
-    }
-
-    function addToCart(id) {
-      const product = PRODUCTS.find(p => p.id === id);
-      if (!product) return;
-      const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...product, qty: 1 });
-      }
-      updateCartUI();
-      toggleCart(true);
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-
-      document.getElementById("cartCount").textContent = totalItems;
-      document.getElementById("cartTotal").textContent = `${STORE_CONFIG.currency}${totalPrice}`;
-
-      const cartContainer = document.getElementById("cartItems");
-      if (cart.length === 0) {
-        cartContainer.innerHTML = `<p class="text-sm text-slate-500 text-center py-10">Your cart is empty.</p>`;
-        return;
-      }
-
-      cartContainer.innerHTML = cart.map(item => `
-        <div class="flex items-center gap-3 border border-slate-200 rounded-xl p-2.5">
-          <img src="${item.image}" alt="${item.name}" class="w-14 h-14 rounded-lg object-cover bg-slate-100" />
-          <div class="flex-1 min-w-0">
-            <p class="text-sm font-semibold truncate">${item.name}</p>
-            <p class="text-xs text-slate-500">${STORE_CONFIG.currency}${item.price} each</p>
-            <div class="flex items-center gap-2 mt-1.5">
-              <button onclick="changeQty(${item.id}, -1)" class="w-6 h-6 rounded bg-slate-200 font-bold text-xs">-</button>
-              <span class="text-xs font-bold">${item.qty}</span>
-              <button onclick="changeQty(${item.id}, 1)" class="w-6 h-6 rounded bg-slate-200 font-bold text-xs">+</button>
-            </div>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function toggleCart(open) {
-      const drawer = document.getElementById("cartDrawer");
-      if (open) {
-        drawer.classList.remove("hidden");
-      } else {
-        drawer.classList.add("hidden");
-      }
-    }
-
-    // Start app
-    renderCategories();
-    renderProducts();
-    updateCartUI();
-  </script>
-</body>
-</html>
+    function r
